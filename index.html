@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorSat - Dashboard de Gerenciamento de Veículos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-truck"></i>
+                <h1>MonitorSat</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" onclick="showPage('dashboard')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#veiculos" class="nav-item" onclick="showPage('veiculos')">
+                    <i class="fas fa-car"></i>
+                    <span>Veículos</span>
+                </a>
+                <a href="#viagens" class="nav-item" onclick="showPage('viagens')">
+                    <i class="fas fa-route"></i>
+                    <span>Viagens</span>
+                </a>
+                <a href="#motoristas" class="nav-item" onclick="showPage('motoristas')">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Motoristas</span>
+                </a>
+                <a href="#manutencao" class="nav-item" onclick="showPage('manutencao')">
+                    <i class="fas fa-tools"></i>
+                    <span>Manutenção</span>
+                </a>
+                <a href="#ocorrencias" class="nav-item" onclick="showPage('ocorrencias')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Ocorrências</span>
+                </a>
+                <a href="#relatorios" class="nav-item" onclick="showPage('relatorios')">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Relatórios</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" class="profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="page-title">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Pages -->
+            <div class="content">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="dashboard-grid">
+                        <!-- KPI Cards -->
+                        <div class="kpi-container">
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #3498db;">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3>Veículos Ativos</h3>
+                                    <p class="kpi-value">24</p>
+                                    <small>+2 esta semana</small>
+                                </div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #2ecc71;">
+                                    <i class="fas fa-route"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3>Viagens em Andamento</h3>
+                                    <p class="kpi-value">8</p>
+                                    <small>2 chegando</small>
+                                </div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #e74c3c;">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3>Alertas Ativos</h3>
+                                    <p class="kpi-value">5</p>
+                                    <small>1 crítico</small>
+                                </div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #f39c12;">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3>Motoristas Disponíveis</h3>
+                                    <p class="kpi-value">18</p>
+                                    <small>6 em viagem</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Section -->
+                        <div class="charts-section">
+                            <div class="chart-card">
+                                <h3>Viagens por Status</h3>
+                                <canvas id="tripStatusChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Consumo de Combustível (Últimos 7 dias)</h3>
+                                <canvas id="fuelChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="activity-section">
+                            <div class="activity-card">
+                                <h3>Atividades Recentes</h3>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #3498db;">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Viagem #VG-2024-001 concluída</p>
+                                            <small>há 2 horas</small>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #f39c12;">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Alerta: Pressão dos pneus baixa - VEI-0124</p>
+                                            <small>há 4 horas</small>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #2ecc71;">
+                                            <i class="fas fa-tools"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p>Manutenção realizada em VEI-0118</p>
+                                            <small>há 6 horas</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="activity-card">
+                                <h3>Veículos Críticos</h3>
+                                <div class="vehicle-alerts">
+                                    <div class="alert-item critical">
+                                        <span class="plate">VEI-0145</span>
+                                        <span class="status">Avaria</span>
+                                    </div>
+                                    <div class="alert-item warning">
+                                        <span class="plate">VEI-0089</span>
+                                        <span class="status">Manutenção Pendente</span>
+                                    </div>
+                                    <div class="alert-item warning">
+                                        <span class="plate">VEI-0156</span>
+                                        <span class="status">Combustível Baixo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Veículos Page -->
+                <div id="veiculos" class="page">
+                    <div class="page-header">
+                        <h2>Gerenciamento de Veículos</h2>
+                        <button class="btn btn-primary" onclick="openModal('addVehicleModal')">
+                            <i class="fas fa-plus"></i> Novo Veículo
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Placa</th>
+                                    <th>Tipo</th>
+                                    <th>Status</th>
+                                    <th>Motorista</th>
+                                    <th>Localização</th>
+                                    <th>Combustível</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>VEI-0001</strong></td>
+                                    <td>Carreta</td>
+                                    <td><span class="badge active">Em Viagem</span></td>
+                                    <td>João Silva</td>
+                                    <td>BR-101 KM 250</td>
+                                    <td><div class="fuel-bar"><div class="fuel-level" style="width: 75%;"></div></div></td>
+                                    <td>
+                                        <button class="btn-icon" title="Ver detalhes" onclick="showVehicleDetails('VEI-0001')">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Editar" onclick="openModal('editVehicleModal')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VEI-0002</strong></td>
+                                    <td>Cavalo</td>
+                                    <td><span class="badge idle">Parado</span></td>
+                                    <td>-</td>
+                                    <td>Garagem Central</td>
+                                    <td><div class="fuel-bar"><div class="fuel-level" style="width: 45%;"></div></div></td>
+                                    <td>
+                                        <button class="btn-icon" title="Ver detalhes">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VEI-0003</strong></td>
+                                    <td>Carreta</td>
+                                    <td><span class="badge maintenance">Manutenção</span></td>
+                                    <td>-</td>
+                                    <td>Oficina Autorizada</td>
+                                    <td><div class="fuel-bar"><div class="fuel-level" style="width: 20%;"></div></div></td>
+                                    <td>
+                                        <button class="btn-icon" title="Ver detalhes">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Viagens Page -->
+                <div id="viagens" class="page">
+                    <div class="page-header">
+                        <h2>Gerenciamento de Viagens</h2>
+                        <button class="btn btn-primary" onclick="openModal('addTripModal')">
+                            <i class="fas fa-plus"></i> Nova Viagem
+                        </button>
+                    </div>
+                    <div class="filters">
+                        <select id="tripStatusFilter" onchange="filterTrips()">
+                            <option value="">Todos os Status</option>
+                            <option value="planejada">Planejada</option>
+                            <option value="em_andamento">Em Andamento</option>
+                            <option value="concluida">Concluída</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="trips-grid">
+                        <div class="trip-card">
+                            <div class="trip-header">
+                                <h4>#VG-2024-001</h4>
+                                <span class="badge active">Em Andamento</span>
+                            </div>
+                            <div class="trip-details">
+                                <p><strong>Veículo:</strong> VEI-0001</p>
+                                <p><strong>Motorista:</strong> João Silva</p>
+                                <p><strong>De:</strong> São Paulo - SP</p>
+                                <p><strong>Para:</strong> Rio de Janeiro - RJ</p>
+                                <p><strong>Saída:</strong> 02/06/2024 08:00</p>
+                                <p><strong>Chegada Prevista:</strong> 02/06/2024 14:30</p>
+                            </div>
+                            <div class="trip-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 65%;"></div>
+                                </div>
+                                <small>65% concluído</small>
+                            </div>
+                        </div>
+
+                        <div class="trip-card">
+                            <div class="trip-header">
+                                <h4>#VG-2024-002</h4>
+                                <span class="badge pending">Planejada</span>
+                            </div>
+                            <div class="trip-details">
+                                <p><strong>Veículo:</strong> VEI-0045</p>
+                                <p><strong>Motorista:</strong> Pedro Costa</p>
+                                <p><strong>De:</strong> Belo Horizonte - MG</p>
+                                <p><strong>Para:</strong> Brasília - DF</p>
+                                <p><strong>Saída:</strong> 02/06/2024 16:00</p>
+                                <p><strong>Chegada Prevista:</strong> 03/06/2024 06:00</p>
+                            </div>
+                            <button class="btn btn-small">Iniciar Viagem</button>
+                        </div>
+
+                        <div class="trip-card">
+                            <div class="trip-header">
+                                <h4>#VG-2024-003</h4>
+                                <span class="badge success">Concluída</span>
+                            </div>
+                            <div class="trip-details">
+                                <p><strong>Veículo:</strong> VEI-0023</p>
+                                <p><strong>Motorista:</strong> Carlos Santos</p>
+                                <p><strong>De:</strong> Curitiba - PR</p>
+                                <p><strong>Para:</strong> Porto Alegre - RS</p>
+                                <p><strong>Saída:</strong> 01/06/2024 10:00</p>
+                                <p><strong>Chegada:</strong> 01/06/2024 18:30</p>
+                            </div>
+                            <button class="btn btn-small">Visualizar Relatório</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Motoristas Page -->
+                <div id="motoristas" class="page">
+                    <div class="page-header">
+                        <h2>Gerenciamento de Motoristas</h2>
+                        <button class="btn btn-primary" onclick="openModal('addDriverModal')">
+                            <i class="fas fa-plus"></i> Novo Motorista
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>CNH</th>
+                                    <th>Status</th>
+                                    <th>Veículo Atual</th>
+                                    <th>Viagens</th>
+                                    <th>Avaliação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>João Silva</strong></td>
+                                    <td>12345678901</td>
+                                    <td><span class="badge active">Em Viagem</span></td>
+                                    <td>VEI-0001</td>
+                                    <td>45</td>
+                                    <td><span class="rating">★★★★★</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="Ver detalhes">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pedro Costa</strong></td>
+                                    <td>98765432109</td>
+                                    <td><span class="badge idle">Disponível</span></td>
+                                    <td>-</td>
+                                    <td>32</td>
+                                    <td><span class="rating">★★★★☆</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="Ver detalhes">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Manutenção Page -->
+                <div id="manutencao" class="page">
+                    <div class="page-header">
+                        <h2>Gerenciamento de Manutenção</h2>
+                        <button class="btn btn-primary" onclick="openModal('addMaintenanceModal')">
+                            <i class="fas fa-plus"></i> Nova Manutenção
+                        </button>
+                    </div>
+                    <div class="maintenance-grid">
+                        <div class="maintenance-card">
+                            <div class="card-header critical">
+                                <h4>VEI-0145 - Avaria</h4>
+                                <span class="priority-badge critical">CRÍTICO</span>
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Problema:</strong> Motor não inicia</p>
+                                <p><strong>Data Relatada:</strong> 01/06/2024</p>
+                                <p><strong>Responsável:</strong> Oficina Premium</p>
+                                <p><strong>Status:</strong> <span class="badge maintenance">Em Reparo</span></p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-small">Atualizar</button>
+                                <button class="btn btn-small btn-secondary">Cancelar</button>
+                            </div>
+                        </div>
+
+                        <div class="maintenance-card">
+                            <div class="card-header warning">
+                                <h4>VEI-0089 - Revisão Programada</h4>
+                                <span class="priority-badge warning">URGENTE</span>
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Tipo:</strong> Revisão de 50.000 km</p>
+                                <p><strong>Data Agendada:</strong> 05/06/2024</p>
+                                <p><strong>Responsável:</strong> Oficina Autorizada</p>
+                                <p><strong>Status:</strong> <span class="badge pending">Agendada</span></p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-small">Confirmar</button>
+                                <button class="btn btn-small btn-secondary">Remarcar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ocorrências Page -->
+                <div id="ocorrencias" class="page">
+                    <div class="page-header">
+                        <h2>Registro de Ocorrências</h2>
+                        <button class="btn btn-primary" onclick="openModal('addIncidentModal')">
+                            <i class="fas fa-plus"></i> Nova Ocorrência
+                        </button>
+                    </div>
+                    <div class="incidents-grid">
+                        <div class="incident-card critical">
+                            <div class="incident-header">
+                                <h4>#OC-2024-001</h4>
+                                <span class="badge critical">Crítico</span>
+                            </div>
+                            <div class="incident-content">
+                                <p><strong>Tipo:</strong> Acidente</p>
+                                <p><strong>Veículo:</strong> VEI-0125</p>
+                                <p><strong>Data:</strong> 01/06/2024 14:30</p>
+                                <p><strong>Local:</strong> BR-116 KM 450</p>
+                                <p><strong>Descrição:</strong> Colisão traseira em congestionamento</p>
+                                <p><strong>Status:</strong> <span class="badge critical">Aberta</span></p>
+                            </div>
+                        </div>
+
+                        <div class="incident-card warning">
+                            <div class="incident-header">
+                                <h4>#OC-2024-002</h4>
+                                <span class="badge warning">Aviso</span>
+                            </div>
+                            <div class="incident-content">
+                                <p><strong>Tipo:</strong> Infração de Trânsito</p>
+                                <p><strong>Veículo:</strong> VEI-0089</p>
+                                <p><strong>Data:</strong> 31/05/2024 09:15</p>
+                                <p><strong>Local:</strong> Rodovia SP-150</p>
+                                <p><strong>Descrição:</strong> Excesso de velocidade</p>
+                                <p><strong>Status:</strong> <span class="badge pending">Pendente</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relatórios Page -->
+                <div id="relatorios" class="page">
+                    <div class="page-header">
+                        <h2>Relatórios e Análises</h2>
+                        <div class="report-filters">
+                            <input type="date" id="reportDateFrom" placeholder="De">
+                            <input type="date" id="reportDateTo" placeholder="Até">
+                            <button class="btn btn-primary" onclick="generateReport()">
+                                <i class="fas fa-download"></i> Gerar Relatório
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Relatório de Viagens</h3>
+                            <p>Resumo de todas as viagens realizadas no período</p>
+                            <button class="btn btn-secondary">Abrir</button>
+                        </div>
+                        <div class="report-card">
+                            <h3>Análise de Combustível</h3>
+                            <p>Consumo, custos e eficiência de combustível</p>
+                            <button class="btn btn-secondary">Abrir</button>
+                        </div>
+                        <div class="report-card">
+                            <h3>Desempenho de Motoristas</h3>
+                            <p>Avaliação de desempenho e segurança</p>
+                            <button class="btn btn-secondary">Abrir</button>
+                        </div>
+                        <div class="report-card">
+                            <h3>Manutenção Realizada</h3>
+                            <p>Histórico de manutenções e custos</p>
+                            <button class="btn btn-secondary">Abrir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="addVehicleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Novo Veículo</h3>
+                <button class="close-btn" onclick="closeModal('addVehicleModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Placa</label>
+                        <input type="text" placeholder="Ex: VEI-0001">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Veículo</label>
+                        <select>
+                            <option>Carreta</option>
+                            <option>Cavalo</option>
+                            <option>Van</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" placeholder="Ex: Scania R440">
+                    </div>
+                    <div class="form-group">
+                        <label>Capacidade de Carga (kg)</label>
+                        <input type="number" placeholder="30000">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="closeModal('addVehicleModal')">Salvar</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('addVehicleModal')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="addTripModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Criar Nova Viagem</h3>
+                <button class="close-btn" onclick="closeModal('addTripModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Veículo</label>
+                        <select>
+                            <option>VEI-0001</option>
+                            <option>VEI-0002</option>
+                            <option>VEI-0045</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Motorista</label>
+                        <select>
+                            <option>João Silva</option>
+                            <option>Pedro Costa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cidade de Origem</label>
+                        <input type="text" placeholder="Ex: São Paulo">
+                    </div>
+                    <div class="form-group">
+                        <label>Cidade de Destino</label>
+                        <input type="text" placeholder="Ex: Rio de Janeiro">
+                    </div>
+                    <div class="form-group">
+                        <label>Data e Hora de Saída</label>
+                        <input type="datetime-local">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="closeModal('addTripModal')">Criar Viagem</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('addTripModal')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
